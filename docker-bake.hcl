@@ -56,9 +56,9 @@ target "server" {
 target "admin-tools" {
   dockerfile = "admin-tools.Dockerfile"
   tags = [
-    "${IMAGE_REPO}/admin-tools:${IMAGE_SHA_TAG}",
-    "${IMAGE_REPO}/admin-tools:${SAFE_IMAGE_BRANCH_TAG}",
-    TAG_LATEST ? "${IMAGE_REPO}/admin-tools:latest" : ""
+    "${IMAGE_REPO}/temporal-admin-tools:${IMAGE_SHA_TAG}",
+    "${IMAGE_REPO}/temporal-admin-tools:${SAFE_IMAGE_BRANCH_TAG}",
+    TAG_LATEST ? "${IMAGE_REPO}/temporal-admin-tools:latest" : ""
   ]
   platforms = platforms
   contexts = {

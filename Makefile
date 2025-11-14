@@ -20,6 +20,7 @@ BAKE := IMAGE_SHA_TAG=$(IMAGE_SHA_TAG) \
 		IMAGE_BRANCH_TAG=$(IMAGE_BRANCH_TAG) \
 		TEMPORAL_SHA=$(TEMPORAL_SHA) \
 		TCTL_SHA=$(TCTL_SHA) \
+		IMAGE_REPO=zainkurnia \
 		$(DOCKER) bake
 NATIVE_ARCH := $(shell go env GOARCH)
 
@@ -93,7 +94,7 @@ docker-server: $(NATIVE_ARCH)-bins
 .PHONY: docker-admin-tools
 docker-admin-tools: $(NATIVE_ARCH)-bins
 	@printf $(COLOR) "Build docker image temporalio/admin-tools:$(IMAGE_SHA_TAG)..."
-	$(BAKE) admin-tools --set "*.platform=linux/$(NATIVE_ARCH)"
+	$(BAKE) admin-tools --set "*.platform=linux/$(NATIVE_ARCH)" --load
 
 .PHONY: docker-auto-setup
 docker-auto-setup: $(NATIVE_ARCH)-bins
@@ -112,7 +113,7 @@ docker-server-x: bins
 .PHONY: docker-admin-tools-x
 docker-admin-tools-x: bins
 	@printf $(COLOR) "Build cross-platform docker image temporalio/admin-tools:$(IMAGE_SHA_TAG)..."
-	$(BAKE) admin-tools
+	$(BAKE) admin-tools --load
 
 .PHONY: docker-auto-setup-x
 docker-auto-setup-x: bins
